@@ -2622,8 +2622,10 @@ class ApiV1Controller extends Controller
             $limit = 40;
         }
         $pid = $request->user()->profile_id;
-        $userSettings = $request->user()->settings;
-        $other = $userSettings->other ?? [];
+        $userSettings = UserSetting::firstOrCreate([
+            'user_id' => $request->user()->id,
+        ]);
+        $other = array_merge(AccountService::defaultSettings()['other'], $userSettings->other ?? []);
 
         $userEnableReblogs = data_get($other, 'enable_reblogs', false);
         $includeReblogs = $request->filled('include_reblogs') ? $request->boolean('include_reblogs') : $userEnableReblogs;
