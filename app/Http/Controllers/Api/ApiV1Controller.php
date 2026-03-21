@@ -2709,7 +2709,7 @@ class ApiV1Controller extends Controller
                 })
                 ->values();
 
-            $baseUrl = config('app.url').'/api/v1/timelines/home?limit='.$limit.'&';
+            $baseUrl = config('app.url').'/api/pixelfed/v1/timelines/home?limit='.$limit.'&';
             $minId = $res->map(function ($s) {
                 return ['id' => $s['id']];
             })->min('id');
@@ -2897,7 +2897,7 @@ class ApiV1Controller extends Controller
                 ->values();
         }
 
-        $baseUrl = config('app.url').'/api/v1/timelines/home?limit='.$limit.'&';
+        $baseUrl = config('app.url').'/api/pixelfed/v1/timelines/home?limit='.$limit.'&';
         $minId = $res->map(function ($s) {
             return ['id' => $s['id']];
         })->min('id');
